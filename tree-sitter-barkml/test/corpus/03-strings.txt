@@ -1,0 +1,399 @@
+================================================================================
+Double-quoted string
+================================================================================
+
+foo = "bar"
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (string))))
+
+================================================================================
+Plain strings never interpolate
+================================================================================
+
+literal = "echo $HOME and {name}"
+shell = "${shell_var} stays literal"
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (string)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (string))))
+
+================================================================================
+Escape sequences
+================================================================================
+
+escapes = "\" \\ \n \r \t \b \f"
+unicode = "\u{41} \u{1F600} \u{FFFD} \u{10fff}"
+mixed = "tab:\there\nnewline \\ done"
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (string
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (string
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (string
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)))))
+
+================================================================================
+Single-quoted strings keep lenient escaping
+================================================================================
+
+a = 'my-string'
+b = 'it\'s \q not \n strict'
+c = 'echo $HOME and {name}'
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (single_quoted_string)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (single_quoted_string)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (single_quoted_string))))
+
+================================================================================
+Multiline strings are verbatim
+================================================================================
+
+script = """
+export EDITOR="nvim"
+
+export PATH="$HOME/.local/bin:$PATH"
+"""
+quotes = """a "b" c"""
+double = """a ""b"" c"""
+empty = """"""
+escapes = """line\nbreak \u{41}"""
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (multiline_string)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (multiline_string)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (multiline_string)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (multiline_string)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (multiline_string
+        (escape_sequence)
+        (escape_sequence)))))
+
+================================================================================
+Interpolated strings
+================================================================================
+
+host {
+  config_dir = "/etc/host"
+}
+target = f"{host.config_dir}/starship.toml"
+simple = f"{name}"
+text = f"text {a.b} more"
+escapes = f"\n{x}\t{y}\u{41}"
+---
+
+(source_file
+  (block
+    name: (identifier)
+    (assignment
+      name: (identifier)
+      value: (value
+        (string))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (f_string
+        (interpolation
+          (template_reference
+            (identifier)
+            (template_field
+              (identifier)))))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (f_string
+        (interpolation
+          (template_reference
+            (identifier))))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (f_string
+        (interpolation
+          (template_reference
+            (identifier)
+            (template_field
+              (identifier)))))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (f_string
+        (escape_sequence)
+        (interpolation
+          (template_reference
+            (identifier)))
+        (escape_sequence)
+        (interpolation
+          (template_reference
+            (identifier)))
+        (escape_sequence)))))
+
+================================================================================
+Interpolated strings with quoted selectors
+================================================================================
+
+quoted = f"{app['org.mozilla.firefox'].enabled}"
+index = f"{items[0]}"
+multi = f"{app['a','b']}"
+deep = f"{vars['key.with.dots'].inner}"
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (f_string
+        (interpolation
+          (template_reference
+            (identifier)
+            (template_selector
+              (single_quoted_string))
+            (template_field
+              (identifier)))))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (f_string
+        (interpolation
+          (template_reference
+            (identifier)
+            (template_selector
+              (integer)))))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (f_string
+        (interpolation
+          (template_reference
+            (identifier)
+            (template_selector
+              (single_quoted_string)
+              (single_quoted_string)))))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (f_string
+        (interpolation
+          (template_reference
+            (identifier)
+            (template_selector
+              (single_quoted_string))
+            (template_field
+              (identifier))))))))
+
+================================================================================
+Literal braces in interpolated strings
+================================================================================
+
+braces = f"{{literal}}"
+both = f"{{}}"
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (f_string
+        (escaped_brace)
+        (escaped_brace))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (f_string
+        (escaped_brace)
+        (escaped_brace)))))
+
+================================================================================
+Interpolated multiline strings
+================================================================================
+
+configured_script = f"""
+export EDITOR="{vars.editor}"
+"""
+shell_like = f"""
+#!/bin/sh
+echo "{greeting}" > "{target.path}"
+"""
+quoted_inside = f"""He said "hi" {n} twice "" ok"""
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (f_multiline_string
+        (interpolation
+          (template_reference
+            (identifier)
+            (template_field
+              (identifier)))))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (f_multiline_string
+        (interpolation
+          (template_reference
+            (identifier)))
+        (interpolation
+          (template_reference
+            (identifier)
+            (template_field
+              (identifier)))))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (f_multiline_string
+        (interpolation
+          (template_reference
+            (identifier)))))))
+
+================================================================================
+Keywords in placeholder paths
+================================================================================
+
+a = f"{string.x}"
+b = f"{int['k']}"
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (f_string
+        (interpolation
+          (template_reference
+            (identifier)
+            (template_field
+              (identifier)))))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (f_string
+        (interpolation
+          (template_reference
+            (identifier)
+            (template_selector
+              (single_quoted_string))))))))
+
+================================================================================
+Strings as keys and block labels
+================================================================================
+
+"key-d" = "value"
+'key-s' = 'value'
+"""key-m""" = """value"""
+app "label" {
+  x = 1
+}
+---
+
+(source_file
+  (assignment
+    name: (string)
+    value: (value
+      (string)))
+  (assignment
+    name: (single_quoted_string)
+    value: (value
+      (single_quoted_string)))
+  (assignment
+    name: (multiline_string)
+    value: (value
+      (multiline_string)))
+  (block
+    name: (identifier)
+    (block_label
+      (string))
+    (assignment
+      name: (identifier)
+      value: (value
+        (integer)))))
+
+================================================================================
+Strings with escapes inside tables and arrays
+================================================================================
+
+t = { "k\n" = ["a\"b", 'c\q'], f = f"{x}" }
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (table
+        (table_entry
+          key: (string
+            (escape_sequence))
+          value: (value
+            (array
+              (value
+                (string
+                  (escape_sequence)))
+              (value
+                (single_quoted_string)))))
+        (table_entry
+          key: (identifier)
+          value: (value
+            (f_string
+              (interpolation
+                (template_reference
+                  (identifier))))))))))

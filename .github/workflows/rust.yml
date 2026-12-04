@@ -20,3 +20,30 @@ jobs:
       run: cargo build --verbose
     - name: Run tests
       run: cargo test --verbose
+
+  # tree-sitter-barkml/src/parser.c is committed (Zed compiles it directly),
+  # so it must stay in sync with grammar.js. The CLI version is pinned because
+  # the generated C is not identical across versions.
+  grammar:
+
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: tree-sitter-barkml
+
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+    - name: Install tree-sitter CLI
+      run: npm install --global tree-sitter-cli@0.27.2
+    - name: Regenerate parser
+      run: tree-sitter generate --abi 15
+    - name: Check generated parser is committed
+      run: git diff --exit-code src/
+    - name: Corpus tests
+      run: tree-sitter test
+    - name: Parse examples
+      run: tree-sitter parse --quiet ../examples/example.bml ../examples/simple.bml ../examples/append.d/*.bml

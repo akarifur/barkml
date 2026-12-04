@@ -1,0 +1,320 @@
+================================================================================
+example.bml
+================================================================================
+
+tire = !Test 1.0.0
+section-1 {
+  # Documentation
+  number = 4
+  floating: f32 = 3.14f32
+  versioning = 1.2.3-beta.6
+  requires = ^1.3.3
+  strings = "foobar"
+  literal = "echo $HOME and {name}"
+  interpolated = f"{section-1.strings} from section-1"
+  arrays  = ["hello", 5, 3.14, 'single']
+  object = { foo = b'YmluYXJ5c3RyaW5n', "bar" = 4 }
+  blocks "0.3" "label-a" {
+      simple = "me"
+  }
+}
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (label
+        (identifier))
+      (version)))
+  (block
+    name: (identifier)
+    (line_comment)
+    (assignment
+      name: (identifier)
+      value: (value
+        (integer)))
+    (assignment
+      name: (identifier)
+      type: (value_type
+        (primitive_type))
+      value: (value
+        (float
+          (float_suffix))))
+    (assignment
+      name: (identifier)
+      value: (value
+        (version)))
+    (assignment
+      name: (identifier)
+      value: (value
+        (version_requirement)))
+    (assignment
+      name: (identifier)
+      value: (value
+        (string)))
+    (assignment
+      name: (identifier)
+      value: (value
+        (string)))
+    (assignment
+      name: (identifier)
+      value: (value
+        (f_string
+          (interpolation
+            (template_reference
+              (identifier)
+              (template_field
+                (identifier)))))))
+    (assignment
+      name: (identifier)
+      value: (value
+        (array
+          (value
+            (string))
+          (value
+            (integer))
+          (value
+            (float))
+          (value
+            (single_quoted_string)))))
+    (assignment
+      name: (identifier)
+      value: (value
+        (table
+          (table_entry
+            key: (identifier)
+            value: (value
+              (byte_string)))
+          (table_entry
+            key: (string)
+            value: (value
+              (integer))))))
+    (block
+      name: (identifier)
+      (block_label
+        (string))
+      (block_label
+        (string))
+      (assignment
+        name: (identifier)
+        value: (value
+          (string))))))
+
+================================================================================
+simple.bml
+================================================================================
+
+tire = !Test 1.0.0
+section-1 {
+  # Documentation
+  number = 4
+  floating: f32 = 3.14f32
+  versioning = 1.2.3-beta.6
+  requires = ^1.3.3
+  strings = 'hello world'
+}
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (label
+        (identifier))
+      (version)))
+  (block
+    name: (identifier)
+    (line_comment)
+    (assignment
+      name: (identifier)
+      value: (value
+        (integer)))
+    (assignment
+      name: (identifier)
+      type: (value_type
+        (primitive_type))
+      value: (value
+        (float
+          (float_suffix))))
+    (assignment
+      name: (identifier)
+      value: (value
+        (version)))
+    (assignment
+      name: (identifier)
+      value: (value
+        (version_requirement)))
+    (assignment
+      name: (identifier)
+      value: (value
+        (single_quoted_string)))))
+
+================================================================================
+00-first.bml
+================================================================================
+
+tire = !Test 1.0.0
+section-1 {
+  # Documentation
+  number = 4
+  floating: f32 = 3.14f32
+  versioning = 1.2.3-beta.6
+  requires = ^1.3.3
+  strings = "foobar"
+  arrays  = ["hello", 5, 3.14, 'single']
+  object = { foo = b'YmluYXJ5c3RyaW5n', "bar" = 4 }
+  blocks "0.3" "label-a" {
+      simple = "me"
+  }
+}
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (label
+        (identifier))
+      (version)))
+  (block
+    name: (identifier)
+    (line_comment)
+    (assignment
+      name: (identifier)
+      value: (value
+        (integer)))
+    (assignment
+      name: (identifier)
+      type: (value_type
+        (primitive_type))
+      value: (value
+        (float
+          (float_suffix))))
+    (assignment
+      name: (identifier)
+      value: (value
+        (version)))
+    (assignment
+      name: (identifier)
+      value: (value
+        (version_requirement)))
+    (assignment
+      name: (identifier)
+      value: (value
+        (string)))
+    (assignment
+      name: (identifier)
+      value: (value
+        (array
+          (value
+            (string))
+          (value
+            (integer))
+          (value
+            (float))
+          (value
+            (single_quoted_string)))))
+    (assignment
+      name: (identifier)
+      value: (value
+        (table
+          (table_entry
+            key: (identifier)
+            value: (value
+              (byte_string)))
+          (table_entry
+            key: (string)
+            value: (value
+              (integer))))))
+    (block
+      name: (identifier)
+      (block_label
+        (string))
+      (block_label
+        (string))
+      (assignment
+        name: (identifier)
+        value: (value
+          (string))))))
+
+================================================================================
+01-second.bml
+================================================================================
+
+section-2 {
+  # Documentation
+  number = 4
+  floating: f32 = 3.14f32
+  versioning = 1.2.3-beta.6
+  requires = ^1.3.3
+  strings = "foobar"
+  arrays  = ["hello", 5, 3.14, 'single']
+  object = { foo = b'YmluYXJ5c3RyaW5n', "bar" = 4 }
+  blocks "0.3" "label-a" {
+      simple = "me"
+  }
+}
+---
+
+(source_file
+  (block
+    name: (identifier)
+    (line_comment)
+    (assignment
+      name: (identifier)
+      value: (value
+        (integer)))
+    (assignment
+      name: (identifier)
+      type: (value_type
+        (primitive_type))
+      value: (value
+        (float
+          (float_suffix))))
+    (assignment
+      name: (identifier)
+      value: (value
+        (version)))
+    (assignment
+      name: (identifier)
+      value: (value
+        (version_requirement)))
+    (assignment
+      name: (identifier)
+      value: (value
+        (string)))
+    (assignment
+      name: (identifier)
+      value: (value
+        (array
+          (value
+            (string))
+          (value
+            (integer))
+          (value
+            (float))
+          (value
+            (single_quoted_string)))))
+    (assignment
+      name: (identifier)
+      value: (value
+        (table
+          (table_entry
+            key: (identifier)
+            value: (value
+              (byte_string)))
+          (table_entry
+            key: (string)
+            value: (value
+              (integer))))))
+    (block
+      name: (identifier)
+      (block_label
+        (string))
+      (block_label
+        (string))
+      (assignment
+        name: (identifier)
+        value: (value
+          (string))))))

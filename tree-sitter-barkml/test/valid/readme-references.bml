@@ -1,0 +1,16 @@
+# References (README "References"), adapted: `version` and `section`
+# are reserved words in the lexer and cannot name statements.
+app_version = "1.0.0"
+settings {
+    val = 5
+}
+settings-b {
+    parent-version = app_version
+    other-val = settings.val
+}
+
+# Quoted selectors
+sel = app["org.mozilla.firefox"].settings
+value = vars["key.with.dots"]
+artifact-url = artifact["linux", "aarch64"].url
+first = items[0]

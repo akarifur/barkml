@@ -1,0 +1,25 @@
+{
+  "name": "tree-sitter-barkml",
+  "version": "0.1.0",
+  "description": "BarkML grammar for tree-sitter",
+  "type": "module",
+  "license": "MIT-0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/akarifur/barkml.git",
+    "directory": "tree-sitter-barkml"
+  },
+  "files": [
+    "grammar.js",
+    "tree-sitter.json",
+    "queries/*",
+    "src/**"
+  ],
+  "devDependencies": {
+    "tree-sitter-cli": "0.27.2"
+  },
+  "scripts": {
+    "generate": "tree-sitter generate --abi 15",
+    "test": "tree-sitter test"
+  }
+}

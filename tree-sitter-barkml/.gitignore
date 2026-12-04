@@ -1,0 +1,20 @@
+# Rust artifacts
+target/
+
+# Node artifacts
+build/
+node_modules/
+
+# Grammar build outputs (src/parser.c is generated but committed)
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+*.wasm
+*.o
+*.obj
+
+# Editor
+.idea/
+.vscode/

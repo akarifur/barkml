@@ -1,0 +1,26 @@
+# Metadata (README "Statements")
+stead {
+    schema = 1.0.0
+}
+
+# Comments: consecutive `#` lines form one comment
+# This is a comment in BarkML
+# ...continued
+
+# Blocks with zero, one and two labels
+settings {
+    editor = "nvim"
+}
+
+app "firefox" {
+    enabled = true
+}
+
+artifact "linux" "aarch64" {
+    url = "https://example.invalid/tool"
+}
+
+# Assignments
+foo = "bar"
+"baz" = 3.14
+control_id = !MyProgram 1.0.0

@@ -1,0 +1,21 @@
+# Byte data (README "Byte Data")
+data = b'YmluYXJ5c3RyaW5n'
+
+# Labels (README "Labels")
+owner = !MyLabel 1
+
+# Booleans (README "Booleans")
+enabled = true
+disabled = false
+
+# Null (README "Null")
+missing = null
+
+# Arrays (README "Arrays")
+list = [5, 3.14, 'foo']
+
+# Tables (README "Tables")
+tbl = {
+  foo = 5,
+  "bar" = 3.14
+}

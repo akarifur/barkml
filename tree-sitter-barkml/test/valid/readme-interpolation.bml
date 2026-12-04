@@ -1,0 +1,10 @@
+# String interpolation (README "String Interpolation")
+host {
+    config_dir = "/etc/host"
+}
+target = f"{host.config_dir}/starship.toml"
+configured_script = f"""
+export EDITOR="{vars.editor}"
+"""
+quoted = f"{app['org.mozilla.firefox'].enabled}"
+braces = f"{{literal}}"

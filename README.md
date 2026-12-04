@@ -354,6 +354,20 @@ expression `vars.editor` (or `f"{vars.editor}"` when a string is wanted). Note t
 strings stringified composite values, while `f` strings reject arrays, tables, bytes, and
 symbols by design.
 
+## Editor Support
+
+BarkML has a [tree-sitter grammar](tree-sitter-barkml/) in this repository. It is an
+error-recovering parser for editors — the crate above stays the specification and keeps its
+strict diagnostics — and it powers syntax highlighting, outline, bracket matching and
+indentation. Every document the crate accepts parses cleanly in the grammar, which `cargo test`
+verifies.
+
+- [Zed extension](zed-extension/): install it with `zed: install dev extension` (see its README
+  for the one-time setup), then open any `.bml` or `.barkml` file.
+- Other editors can use [`tree-sitter-barkml/`](tree-sitter-barkml/) directly with the standard
+  `queries/` files; see its README for the node types and the documented differences from the
+  Rust parser.
+
 ## Security
 
 See [CONTRIBUTING](CONTRIBUTING.md#security-issue-notifications) for more information.

@@ -1,3 +1,7 @@
 target/
 .idea/
 ~/
+node_modules/
+
+# Zed clones dev grammars into zed-extension/grammars/<name>/; never commit them
+zed-extension/grammars/*/

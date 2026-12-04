@@ -1,0 +1,382 @@
+================================================================================
+Simple assignment
+================================================================================
+
+foo = "bar"
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (string))))
+
+================================================================================
+Quoted keys
+================================================================================
+
+"double quoted" = 1
+'single quoted' = 2
+"""triple quoted key""" = 3
+---
+
+(source_file
+  (assignment
+    name: (string)
+    value: (value
+      (integer)))
+  (assignment
+    name: (single_quoted_string)
+    value: (value
+      (integer)))
+  (assignment
+    name: (multiline_string)
+    value: (value
+      (integer))))
+
+================================================================================
+Type annotations
+================================================================================
+
+name: string = "bark"
+count: int = 3
+ratio: f32 = 0.5f32
+flag: bool = true
+nothing: null = null
+data: bytes = b'YmluYXJ5'
+tag: symbol = :tag-name
+req: require = ^1.0.0
+rel: version = 1.2.3
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (string)))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (integer)))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (float
+        (float_suffix))))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (boolean)))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (null)))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (byte_string)))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (symbol)))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (version_requirement)))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (version))))
+
+================================================================================
+Block without labels
+================================================================================
+
+settings {
+  editor = "nvim"
+}
+---
+
+(source_file
+  (block
+    name: (identifier)
+    (assignment
+      name: (identifier)
+      value: (value
+        (string)))))
+
+================================================================================
+Block with one label
+================================================================================
+
+app "firefox" {
+  enabled = true
+}
+---
+
+(source_file
+  (block
+    name: (identifier)
+    (block_label
+      (string))
+    (assignment
+      name: (identifier)
+      value: (value
+        (boolean)))))
+
+================================================================================
+Block with two labels
+================================================================================
+
+artifact "linux" "aarch64" {
+  url = "https://example.invalid/tool"
+}
+---
+
+(source_file
+  (block
+    name: (identifier)
+    (block_label
+      (string))
+    (block_label
+      (string))
+    (assignment
+      name: (identifier)
+      value: (value
+        (string)))))
+
+================================================================================
+Nested and empty blocks
+================================================================================
+
+outer {
+  middle {
+    inner {
+      leaf = 1
+    }
+  }
+  empty {
+  }
+  also-empty {
+    # only a comment
+  }
+}
+---
+
+(source_file
+  (block
+    name: (identifier)
+    (block
+      name: (identifier)
+      (block
+        name: (identifier)
+        (assignment
+          name: (identifier)
+          value: (value
+            (integer)))))
+    (block
+      name: (identifier))
+    (block
+      name: (identifier)
+      (line_comment))))
+
+================================================================================
+String block names
+================================================================================
+
+"my block" {
+  value = 1
+}
+---
+
+(source_file
+  (block
+    name: (string)
+    (assignment
+      name: (identifier)
+      value: (value
+        (integer)))))
+
+================================================================================
+Labels on statements and values
+================================================================================
+
+!Hint release = !Test 1.0.0
+plain = !Tag 5
+items = [!A 1, !B 2]
+
+!Hint app "label" {
+  !Inner setting = !Tag "x"
+}
+---
+
+(source_file
+  (assignment
+    (label
+      (identifier))
+    name: (identifier)
+    value: (value
+      (label
+        (identifier))
+      (version)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (label
+        (identifier))
+      (integer)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (array
+        (value
+          (label
+            (identifier))
+          (integer))
+        (value
+          (label
+            (identifier))
+          (integer)))))
+  (block
+    (label
+      (identifier))
+    name: (identifier)
+    (block_label
+      (string))
+    (assignment
+      (label
+        (identifier))
+      name: (identifier)
+      value: (value
+        (label
+          (identifier))
+        (string)))))
+
+================================================================================
+Labels may use keywords
+================================================================================
+
+x = !string 5
+!int y = 1
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (label
+        (identifier))
+      (integer)))
+  (assignment
+    (label
+      (identifier))
+    name: (identifier)
+    value: (value
+      (integer))))
+
+================================================================================
+Comments between statements
+================================================================================
+
+# leading comment
+a = 1 # trailing comment
+# another
+/* block
+   comment */
+b = 2
+c = /* x */ 3
+---
+
+(source_file
+  (line_comment)
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer)))
+  (line_comment)
+  (line_comment)
+  (block_comment)
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer)))
+  (assignment
+    name: (identifier)
+    (block_comment)
+    value: (value
+      (integer))))
+
+================================================================================
+Empty file
+================================================================================
+
+---
+
+(source_file)
+
+================================================================================
+Comment only
+================================================================================
+
+# nothing here
+
+---
+
+(source_file
+  (line_comment))
+
+================================================================================
+Hyphenated identifiers
+================================================================================
+
+section-1 {
+  some-key = other-key.some-field
+}
+---
+
+(source_file
+  (block
+    name: (identifier)
+    (assignment
+      name: (identifier)
+      value: (value
+        (reference
+          (identifier)
+          (reference_field
+            (identifier)))))))
+
+================================================================================
+Multi-label selector on a block reference
+================================================================================
+
+value = app["firefox"].settings
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (reference
+        (identifier)
+        (selector
+          key: (string))
+        (reference_field
+          (identifier))))))

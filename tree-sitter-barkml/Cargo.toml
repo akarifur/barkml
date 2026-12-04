@@ -1,0 +1,37 @@
+[package]
+name = "tree-sitter-barkml"
+description = "BarkML grammar for tree-sitter"
+version = "0.1.0"
+authors = ["Jarrett Tierney <jarrett.tierney@pm.me>"]
+license = "MIT-0"
+readme = "README.md"
+keywords = ["incremental", "parsing", "tree-sitter", "barkml"]
+categories = ["parser-implementations", "parsing", "text-editors"]
+repository = "https://github.com/akarifur/barkml"
+edition = "2024"
+autoexamples = false
+
+build = "bindings/rust/build.rs"
+include = [
+  "bindings/rust/*",
+  "grammar.js",
+  "queries/*",
+  "src/*",
+  "tree-sitter.json",
+  "tests/*",
+  "test/valid/*",
+]
+
+[lib]
+path = "bindings/rust/lib.rs"
+
+[dependencies]
+tree-sitter-language = "0.1"
+
+[build-dependencies]
+cc = "1.2"
+
+[dev-dependencies]
+tree-sitter = "0.27"
+barkml = { path = ".." }
+logos = "0.16"

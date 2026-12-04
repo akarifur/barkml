@@ -1,0 +1,33 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "barkml",
+      "camelcase": "Barkml",
+      "title": "BarkML",
+      "scope": "source.barkml",
+      "file-types": ["bml", "barkml"],
+      "injection-regex": "^barkml$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT-0",
+    "description": "BarkML grammar for tree-sitter",
+    "authors": [{ "name": "Jarrett Tierney", "email": "jarrett.tierney@pm.me" }],
+    "links": {
+      "repository": "https://github.com/akarifur/barkml"
+    }
+  },
+  "bindings": {
+    "c": false,
+    "go": false,
+    "java": false,
+    "kotlin": false,
+    "node": false,
+    "python": false,
+    "rust": true,
+    "swift": false,
+    "zig": false
+  }
+}

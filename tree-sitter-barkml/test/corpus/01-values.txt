@@ -1,0 +1,746 @@
+================================================================================
+Decimal integers with suffixes
+================================================================================
+
+a = 5
+b = -2
+c = +7
+d = 5u32
+e = -2i64
+f = 1_000_000u64
+g = 127i8
+h = 255u8
+i = 32767i16
+j = 65535u16
+k = 2147483647i32
+l = 4294967295u32
+m = 9223372036854775807i64
+n = 18446744073709551615u64
+o = 170141183460469231731687303715884105727i128
+p = 340282366920938463463374607431768211455u128
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer
+        (integer_suffix))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer
+        (integer_suffix))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer
+        (integer_suffix))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer
+        (integer_suffix))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer
+        (integer_suffix))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer
+        (integer_suffix))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer
+        (integer_suffix))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer
+        (integer_suffix))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer
+        (integer_suffix))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer
+        (integer_suffix))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer
+        (integer_suffix))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer
+        (integer_suffix))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer
+        (integer_suffix)))))
+
+================================================================================
+Hexadecimal, octal and binary integers
+================================================================================
+
+hex = 0x1F
+hex_lower = 0xff_u8
+hex_neg = -0x2A
+octal = 0o17
+octal_neg = -0o77i16
+binary = 0b1011
+binary_neg = -0b1111_0000
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer
+        (integer_suffix))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer
+        (integer_suffix))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer))))
+
+================================================================================
+Floats
+================================================================================
+
+a = 3.14
+b = 3.14f32
+c = -5.2
+d = 5.2e10
+e = 5.2e+10
+f = 3.1e-10
+g = 30.0E+2
+h = 1000.0001f64
+i = 0.5
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (float)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (float
+        (float_suffix))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (float)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (float)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (float)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (float)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (float)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (float
+        (float_suffix))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (float))))
+
+================================================================================
+Versions
+================================================================================
+
+a = 1.0.0
+b = 0.1.0-beta.1
+c = 0.1.0-prerelease-build.5
+d = 10.20.30+build.1
+e = 1.2.3-alpha.beta+sha.7c0f11d
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (version)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (version)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (version)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (version)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (version))))
+
+================================================================================
+Version requirements
+================================================================================
+
+eq = =1.2.3
+tilde = ~5.3
+caret = ^4
+caret_full = ^1.3.3
+gt = >1.1
+lt = <2.0
+gte = >=1.1
+lte = <=1.1
+pre = ^1.2.3-beta
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (version_requirement)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (version_requirement)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (version_requirement)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (version_requirement)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (version_requirement)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (version_requirement)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (version_requirement)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (version_requirement)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (version_requirement))))
+
+================================================================================
+Booleans and null
+================================================================================
+
+enabled = true
+disabled = false
+missing = null
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (boolean)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (boolean)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (null))))
+
+================================================================================
+Byte strings and symbols
+================================================================================
+
+binary = b'YmluYXJ5c3RyaW5n'
+padded = b'YQ=='
+empty = b''
+sym = :symbol
+path_sym = :some/symbol-path
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (byte_string)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (byte_string)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (byte_string)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (symbol)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (symbol))))
+
+================================================================================
+Arrays
+================================================================================
+
+empty = []
+mixed = [5, 3.14, 'foo']
+nested = [[1, 2], [3, 4]]
+trailing = [1, 2, 3,]
+multiline = [
+  "a",
+  "b",
+]
+spacious = [ 1 ,  2 ]
+of_tables = [{ a = 1 }, { b = 2 }]
+of_refs = [items[0], other.items[1]]
+of_fstrings = [f"{a}", f"{b}"]
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (array)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (array
+        (value
+          (integer))
+        (value
+          (float))
+        (value
+          (single_quoted_string)))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (array
+        (value
+          (array
+            (value
+              (integer))
+            (value
+              (integer))))
+        (value
+          (array
+            (value
+              (integer))
+            (value
+              (integer)))))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (array
+        (value
+          (integer))
+        (value
+          (integer))
+        (value
+          (integer)))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (array
+        (value
+          (string))
+        (value
+          (string)))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (array
+        (value
+          (integer))
+        (value
+          (integer)))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (array
+        (value
+          (table
+            (table_entry
+              key: (identifier)
+              value: (value
+                (integer)))))
+        (value
+          (table
+            (table_entry
+              key: (identifier)
+              value: (value
+                (integer))))))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (array
+        (value
+          (reference
+            (identifier)
+            (selector
+              index: (integer))))
+        (value
+          (reference
+            (identifier)
+            (reference_field
+              (identifier))))
+        (value
+          (array
+            (value
+              (integer)))))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (array
+        (value
+          (f_string
+            (interpolation
+              (template_reference
+                (identifier)))))
+        (value
+          (f_string
+            (interpolation
+              (template_reference
+                (identifier)))))))))
+
+================================================================================
+Tables
+================================================================================
+
+empty = {}
+simple = {
+  foo = 5,
+  "bar" = 3.14
+}
+typed = {
+  name: string = "x",
+  count: int = 1
+}
+trailing_comma = { a = 1, b = 2, }
+nested = {
+  outer = {
+    inner = { k = "v" }
+  }
+}
+multiline = {
+  list = [1, 2],
+  flag = true,
+}
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (table)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (table
+        (table_entry
+          key: (identifier)
+          value: (value
+            (integer)))
+        (table_entry
+          key: (string)
+          value: (value
+            (float))))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (table
+        (table_entry
+          key: (identifier)
+          type: (value_type
+            (primitive_type))
+          value: (value
+            (string)))
+        (table_entry
+          key: (identifier)
+          type: (value_type
+            (primitive_type))
+          value: (value
+            (integer))))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (table
+        (table_entry
+          key: (identifier)
+          value: (value
+            (integer)))
+        (table_entry
+          key: (identifier)
+          value: (value
+            (integer))))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (table
+        (table_entry
+          key: (identifier)
+          value: (value
+            (table
+              (table_entry
+                key: (identifier)
+                value: (value
+                  (table
+                    (table_entry
+                      key: (identifier)
+                      value: (value
+                        (string))))))))))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (table
+        (table_entry
+          key: (identifier)
+          value: (value
+            (array
+              (value
+                (integer))
+              (value
+                (integer)))))
+        (table_entry
+          key: (identifier)
+          value: (value
+            (boolean)))))))
+
+================================================================================
+References with dotted paths
+================================================================================
+
+app-version = "1.0.0"
+settings {
+  val = 5
+}
+settings-b {
+  parent-version = app-version
+  other-val = settings.val
+  deep = a.b.c.d
+}
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (string)))
+  (block
+    name: (identifier)
+    (assignment
+      name: (identifier)
+      value: (value
+        (integer))))
+  (block
+    name: (identifier)
+    (assignment
+      name: (identifier)
+      value: (value
+        (reference
+          (identifier))))
+    (assignment
+      name: (identifier)
+      value: (value
+        (reference
+          (identifier)
+          (reference_field
+            (identifier)))))
+    (assignment
+      name: (identifier)
+      value: (value
+        (reference
+          (identifier)
+          (reference_field
+            (identifier))
+          (reference_field
+            (identifier))
+          (reference_field
+            (identifier)))))))
+
+================================================================================
+References with quoted selectors
+================================================================================
+
+settings = app["org.mozilla.firefox"].settings
+value = vars["key.with.dots"]
+multi = artifact["linux", "aarch64"].url
+quoted_multi = app["a", "b"]
+double_quoted_key = app["x"]
+single_quoted_key = app['y']
+triple_quoted_key = app["""z"""]
+spaced = app[ "a" , "b" ]
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (reference
+        (identifier)
+        (selector
+          key: (string))
+        (reference_field
+          (identifier)))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (reference
+        (identifier)
+        (selector
+          key: (string)))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (reference
+        (identifier)
+        (selector
+          key: (string)
+          key: (string))
+        (reference_field
+          (identifier)))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (reference
+        (identifier)
+        (selector
+          key: (string)
+          key: (string)))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (reference
+        (identifier)
+        (selector
+          key: (string)))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (reference
+        (identifier)
+        (selector
+          key: (single_quoted_string)))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (reference
+        (identifier)
+        (selector
+          key: (multiline_string)))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (reference
+        (identifier)
+        (selector
+          key: (string)
+          key: (string))))))
+
+================================================================================
+References with array indices
+================================================================================
+
+first = items[0]
+tenth = grid[10]
+deep = matrix[0][1]
+mixed_path = root.list[3].name
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (reference
+        (identifier)
+        (selector
+          index: (integer)))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (reference
+        (identifier)
+        (selector
+          index: (integer)))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (reference
+        (identifier)
+        (selector
+          index: (integer))
+        (selector
+          index: (integer)))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (reference
+        (identifier)
+        (reference_field
+          (identifier))
+        (selector
+          index: (integer))
+        (reference_field
+          (identifier))))))

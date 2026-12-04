@@ -1,0 +1,9 @@
+# String values (README "String Values")
+literal = "echo $HOME and {name}"
+script = """
+export EDITOR="nvim"
+
+export PATH="$HOME/.local/bin:$PATH"
+"""
+single = 'my-string'
+escapes = "\" \\ \n \r \t \b \f \u{1F600}"

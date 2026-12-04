@@ -8,6 +8,13 @@ authors = ["Jarrett Tierney <jarrett.tierney@pm.me>"]
 license = "MIT-0"
 edition = "2024"
 
+# The tree-sitter grammar lives in-repo so `cargo test` exercises it. It is not
+# published with this crate; see tree-sitter-barkml/README.md.
+[workspace]
+members = ["tree-sitter-barkml"]
+default-members = [".", "tree-sitter-barkml"]
+resolver = "3"
+
 [features]
 default = ["full"]
 full = []

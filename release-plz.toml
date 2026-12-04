@@ -1,3 +1,6 @@
+# Rendered by release-plz with plain Tera: only Tera's built-in filters
+# (`group_by`, `upper_first`, ...) exist here. git-cliff-only filters such as
+# `commit_groups` are not registered and make every release fail.
 [changelog]
 header = """
 # Changelog\n
@@ -12,9 +15,9 @@ body = """
 {% else -%}
     ## [Unreleased]
 {% endif -%}
-{% for entry in commits | commit_groups(groups=commit_parsers_groups) %}
-    ### {{ entry.group | striptags | trim | upper_first }}
-    {% for commit in entry.commits %}
+{% for group, commits in commits | group_by(attribute="group") %}
+    ### {{ group | striptags | trim | upper_first }}
+    {% for commit in commits %}
         - {% if commit.scope %}*({{ commit.scope }})* {% endif %}\
             {% if commit.breaking %}[**breaking**] {% endif %}\
             {{ commit.message | split(pat="\n") | first | upper_first | trim }}\
@@ -41,3 +44,19 @@ commit_parsers = [
     { message = "^revert", group = "<!-- 9 --> Revert" },
     { message = ".*", group = "<!-- 10 --> Other" },
 ]
+
+[workspace]
+# `barkml` is the only package release-plz tags (see below). Pin the `vX.Y.Z`
+# shape every existing tag uses: for workspaces with more than one publishable
+# package release-plz defaults to `{{ package }}-vX.Y.Z` instead.
+git_tag_name = "v{{ version }}"
+git_release_name = "v{{ version }}"
+
+# The tree-sitter grammar is a workspace member only so `cargo test` exercises
+# it; Zed compiles it straight from git. It gets no tag, changelog or crates.io
+# release of its own. It shares this repository, so it cannot carry a separate
+# release-plz config: it is opted out of the single config here.
+[[package]]
+name = "tree-sitter-barkml"
+release = false
+publish = false

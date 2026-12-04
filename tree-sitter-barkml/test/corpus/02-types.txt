@@ -1,0 +1,468 @@
+================================================================================
+Every primitive type
+================================================================================
+
+a: string = "x"
+b: int = -1
+c: i8 = 1i8
+d: i16 = 1i16
+e: i32 = 1i32
+f: i64 = 1i64
+g: i128 = 1i128
+h: uint = 1u64
+i: u8 = 1u8
+j: u16 = 1u16
+k: u32 = 1u32
+l: u64 = 1u64
+m: u128 = 1u128
+n: float = 1.0
+o: f32 = 1.0f32
+p: f64 = 1.0f64
+q: bool = false
+r: bytes = b'YQ=='
+s: version = 1.0.0
+t: require = >=1.0.0
+v: symbol = :s
+w: null = null
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (string)))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (integer)))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (integer
+        (integer_suffix))))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (integer
+        (integer_suffix))))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (integer
+        (integer_suffix))))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (integer
+        (integer_suffix))))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (integer
+        (integer_suffix))))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (integer
+        (integer_suffix))))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (integer
+        (integer_suffix))))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (integer
+        (integer_suffix))))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (integer
+        (integer_suffix))))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (integer
+        (integer_suffix))))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (integer
+        (integer_suffix))))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (float)))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (float
+        (float_suffix))))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (float
+        (float_suffix))))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (boolean)))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (byte_string)))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (version)))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (version_requirement)))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (symbol)))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (null))))
+
+================================================================================
+Array types
+================================================================================
+
+a: array[int] = [1]
+b: array[int, float] = [1, 2.0]
+c: array[string] = ["x"]
+d: array[] = []
+e: array[array[int]] = [[1]]
+f: array[table { n: int }] = [{ n = 1 }]
+g: array[int,, float,] = [1, 2.0]
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (array_type
+        (value_type
+          (primitive_type))))
+    value: (value
+      (array
+        (value
+          (integer)))))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (array_type
+        (value_type
+          (primitive_type))
+        (value_type
+          (primitive_type))))
+    value: (value
+      (array
+        (value
+          (integer))
+        (value
+          (float)))))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (array_type
+        (value_type
+          (primitive_type))))
+    value: (value
+      (array
+        (value
+          (string)))))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (array_type))
+    value: (value
+      (array)))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (array_type
+        (value_type
+          (array_type
+            (value_type
+              (primitive_type))))))
+    value: (value
+      (array
+        (value
+          (array
+            (value
+              (integer)))))))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (array_type
+        (value_type
+          (table_type
+            (table_type_entry
+              key: (identifier)
+              type: (value_type
+                (primitive_type)))))))
+    value: (value
+      (array
+        (value
+          (table
+            (table_entry
+              key: (identifier)
+              value: (value
+                (integer))))))))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (array_type
+        (value_type
+          (primitive_type))
+        (value_type
+          (primitive_type))))
+    value: (value
+      (array
+        (value
+          (integer))
+        (value
+          (float))))))
+
+================================================================================
+Table types
+================================================================================
+
+a: table {} = {}
+b: table { key: string } = { key = "value" }
+c: table { key: string, nested: table { n: int } } = {
+  key = "k",
+  nested = { n = 1 }
+}
+d: table {
+  "quoted key": int,
+  list: array[bool, bool],
+} = {
+  "quoted key" = 1,
+  list = [true, false]
+}
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (table_type))
+    value: (value
+      (table)))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (table_type
+        (table_type_entry
+          key: (identifier)
+          type: (value_type
+            (primitive_type)))))
+    value: (value
+      (table
+        (table_entry
+          key: (identifier)
+          value: (value
+            (string))))))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (table_type
+        (table_type_entry
+          key: (identifier)
+          type: (value_type
+            (primitive_type)))
+        (table_type_entry
+          key: (identifier)
+          type: (value_type
+            (table_type
+              (table_type_entry
+                key: (identifier)
+                type: (value_type
+                  (primitive_type))))))))
+    value: (value
+      (table
+        (table_entry
+          key: (identifier)
+          value: (value
+            (string)))
+        (table_entry
+          key: (identifier)
+          value: (value
+            (table
+              (table_entry
+                key: (identifier)
+                value: (value
+                  (integer)))))))))
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (table_type
+        (table_type_entry
+          key: (string)
+          type: (value_type
+            (primitive_type)))
+        (table_type_entry
+          key: (identifier)
+          type: (value_type
+            (array_type
+              (value_type
+                (primitive_type))
+              (value_type
+                (primitive_type)))))))
+    value: (value
+      (table
+        (table_entry
+          key: (string)
+          value: (value
+            (integer)))
+        (table_entry
+          key: (identifier)
+          value: (value
+            (array
+              (value
+                (boolean))
+              (value
+                (boolean)))))))))
+
+================================================================================
+Types on table entries
+================================================================================
+
+t = {
+  name: string = "x",
+  nested: table { n: int } = { n = 1 },
+  list: array[string] = ["a"],
+}
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (table
+        (table_entry
+          key: (identifier)
+          type: (value_type
+            (primitive_type))
+          value: (value
+            (string)))
+        (table_entry
+          key: (identifier)
+          type: (value_type
+            (table_type
+              (table_type_entry
+                key: (identifier)
+                type: (value_type
+                  (primitive_type)))))
+          value: (value
+            (table
+              (table_entry
+                key: (identifier)
+                value: (value
+                  (integer))))))
+        (table_entry
+          key: (identifier)
+          type: (value_type
+            (array_type
+              (value_type
+                (primitive_type))))
+          value: (value
+            (array
+              (value
+                (string)))))))))
+
+================================================================================
+Type annotation with a symbol value
+================================================================================
+
+x: symbol = :symbol-name
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (symbol))))
+
+================================================================================
+Type annotation on a quoted key
+================================================================================
+
+"quoted": int = 1
+'single': f32 = 2.0f32
+"""triple""": bool = true
+---
+
+(source_file
+  (assignment
+    name: (string)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (integer)))
+  (assignment
+    name: (single_quoted_string)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (float
+        (float_suffix))))
+  (assignment
+    name: (multiline_string)
+    type: (value_type
+      (primitive_type))
+    value: (value
+      (boolean))))

@@ -1,0 +1,19 @@
+id = "barkml"
+name = "BarkML"
+version = "0.0.1"
+schema_version = 1
+authors = ["Jarrett Tierney <jarrett.tierney@pm.me>"]
+description = "BarkML language support: syntax highlighting, outline, indentation"
+repository = "https://github.com/akarifur/barkml"
+
+languages = ["languages/barkml"]
+
+# Dev setup: the grammar is cloned from this working copy at `rev`, so the
+# grammar directory must exist in that revision (commit it, then run
+# `zed: install dev extension`). Before publishing to the registry, switch to:
+#   repository = "https://github.com/akarifur/barkml"
+#   rev = "<sha of a commit that contains tree-sitter-barkml>"
+[grammars.barkml]
+repository = "file:///Users/akarifur/Projects/barkml"
+path = "tree-sitter-barkml"
+rev = "main"

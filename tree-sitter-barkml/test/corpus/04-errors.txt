@@ -1,0 +1,420 @@
+================================================================================
+Unterminated string at end of file
+:error
+================================================================================
+
+a = "abc
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (string))))
+
+================================================================================
+Unterminated string before more input
+:error
+================================================================================
+
+a = "abc
+b = 1
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (string)))
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer))))
+
+================================================================================
+Unterminated multiline string
+:error
+================================================================================
+
+a = """abc
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (multiline_string))))
+
+================================================================================
+Unterminated single-quoted string
+:error
+================================================================================
+
+a = 'abc
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (single_quoted_string))))
+
+================================================================================
+Unterminated block
+:error
+================================================================================
+
+a {
+  b = 1
+---
+
+(source_file
+  (block
+    name: (identifier)
+    (assignment
+      name: (identifier)
+      value: (value
+        (integer)))))
+
+================================================================================
+Nested unterminated block
+:error
+================================================================================
+
+a {
+  b {
+    c = 1
+}
+---
+
+(source_file
+  (block
+    name: (identifier)
+    (block
+      name: (identifier)
+      (assignment
+        name: (identifier)
+        value: (value
+          (integer))))))
+
+================================================================================
+Removed control statement
+:error
+================================================================================
+
+$foo = 3
+---
+
+(source_file
+  (ERROR
+    (ERROR))
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer))))
+
+================================================================================
+Removed legacy macro references
+:error
+================================================================================
+
+m!vars.editor
+m'{name}'
+---
+
+(source_file
+  (ERROR
+    (identifier)
+    (label
+      (identifier))
+    (ERROR
+      (identifier))
+    (identifier)
+    (single_quoted_string)))
+
+================================================================================
+Stray closing brace
+:error
+================================================================================
+
+a = 1
+}
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer)))
+  (ERROR))
+
+================================================================================
+Stray question mark
+:error
+================================================================================
+
+a = 1?
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer)))
+  (ERROR
+    (ERROR)))
+
+================================================================================
+Stray parentheses
+:error
+================================================================================
+
+a = (1)
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    (ERROR
+      (ERROR))
+    value: (value
+      (integer)))
+  (ERROR
+    (ERROR)))
+
+================================================================================
+Keyword as identifier
+:error
+================================================================================
+
+string = 1
+---
+
+(source_file
+  (ERROR))
+
+================================================================================
+Reserved but unused keyword as identifier
+:error
+================================================================================
+
+section = 1
+module = 2
+use = 3
+---
+
+(source_file
+  (ERROR))
+
+================================================================================
+Keyword as value
+:error
+================================================================================
+
+x = string
+y = int
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    (ERROR)
+    value: (value
+      (reference
+        (identifier))))
+  (ERROR))
+
+================================================================================
+Keyword in reference path
+:error
+================================================================================
+
+a = b.use
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (reference
+        (identifier))))
+  (ERROR))
+
+================================================================================
+Missing value at end of file
+:error
+================================================================================
+
+x =
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (reference
+        (identifier)))))
+
+================================================================================
+F-string as block label
+:error
+================================================================================
+
+app f"label" {
+  x = 1
+}
+---
+
+(source_file
+  (ERROR
+    (identifier))
+  (block
+    name: (identifier)
+    (block_label
+      (string))
+    (assignment
+      name: (identifier)
+      value: (value
+        (integer)))))
+
+================================================================================
+Lone closing brace in f-string
+:error
+================================================================================
+
+a = f"{x} }"
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (f_string
+        (interpolation
+          (template_reference
+            (identifier)))
+        (ERROR)))))
+
+================================================================================
+Invalid escape sequence
+:error
+================================================================================
+
+a = "a\qb"
+b = "trailing \"
+c = "\u{110000}"
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (string
+        (ERROR
+          (identifier)))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (string
+        (escape_sequence))))
+  (assignment
+    name: (identifier)
+    value: (value
+      (string
+        (escape_sequence)))))
+
+================================================================================
+Selector on an assignment target
+:error
+================================================================================
+
+app["firefox"] = 1
+---
+
+(source_file
+  (ERROR
+    (identifier)
+    (identifier)))
+
+================================================================================
+Legacy section header
+:error
+================================================================================
+
+[section]
+name = 1
+---
+
+(source_file
+  (ERROR)
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer))))
+
+================================================================================
+Adjacent strings
+:error
+================================================================================
+
+a = "x" "y"
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (string)))
+  (ERROR
+    (string)))
+
+================================================================================
+Legacy f-string with single quotes
+:error
+================================================================================
+
+a = f'{x}'
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (reference
+        (identifier))))
+  (ERROR
+    (single_quoted_string)))
+
+================================================================================
+Unterminated block comment
+:error
+================================================================================
+
+a = 1
+/* never closed
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (integer)))
+  (ERROR
+    (ERROR)))
+
+================================================================================
+Byte string that is not base64
+:error
+================================================================================
+
+a = b'not base64!'
+---
+
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (reference
+        (identifier))))
+  (ERROR
+    (single_quoted_string)))
