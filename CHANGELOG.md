@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.1](https://github.com/akarifur/barkml/compare/v0.10.0...v0.10.1) - 2026-12-08
+
+### Features
+
+- *(grammar)* Add tree-sitter grammar and Zed extension
+- *(vscode)* Add vscode extension
+
+
 ## [0.10.0](https://github.com/akarifur/barkml/compare/v0.9.0...v0.10.0) - 2026-09-16
 
 ### Features
