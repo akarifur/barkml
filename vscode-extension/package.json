@@ -1,0 +1,55 @@
+{
+  "name": "barkml",
+  "displayName": "BarkML",
+  "publisher": "your-publisher-id",
+  "version": "0.0.1",
+  "license": "MIT",
+  "description": "Language support for BarkML (.bml, .barkml): syntax highlighting and editing configuration",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/akarifur/barkml"
+  },
+  "bugs": {
+    "url": "https://github.com/akarifur/barkml/issues"
+  },
+  "homepage": "https://github.com/akarifur/barkml",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "barkml",
+    "language"
+  ],
+  "devDependencies": {
+    "@vscode/vsce": "^3.0.0"
+  },
+  "scripts": {
+    "package": "vsce package"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "barkml",
+        "aliases": [
+          "BarkML",
+          "barkml"
+        ],
+        "extensions": [
+          ".bml",
+          ".barkml"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "barkml",
+        "scopeName": "source.barkml",
+        "path": "./syntaxes/barkml.tmLanguage.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/main/tmlanguage.json",
+  "name": "BarkML",
+  "scopeName": "source.barkml",
+  "patterns": [
+    {
+      "name": "comment.line.number-sign.barkml",
+      "match": "#[^\\n\\r]*"
+    },
+    {
+      "name": "comment.block.barkml",
+      "match": "/\\*[^*]*\\*+([^/*][^*]*\\*+)*\\/"
+    },
+    {
+      "name": "string.quoted.double.barkml",
+      "begin": "f\\\"\\\"\\\"",
+      "end": "\\\"\\\"\\\"",
+      "patterns": [
+        {
+          "name": "punctuation.definition.escape.barkml",
+          "match": "\\\\[\\\"\\\\nrtbf]|\\\\u\\{[0-9a-fA-F]{1,6}\\}"
+        },
+        {
+          "name": "string.quoted.barkml",
+          "match": "\\{\\{|\\}\\}"
+        },
+        {
+          "name": "punctuation.definition.interpolation.barkml",
+          "begin": "\\{",
+          "end": "\\}",
+          "patterns": [
+            {
+              "name": "variable.other.barkml",
+              "match": "[a-zA-Z_][a-zA-Z0-9_-]*"
+            },
+            {
+              "name": "entity.name.property.barkml",
+              "match": "\\.[a-zA-Z_][a-zA-Z0-9_-]*"
+            },
+            {
+              "name": "entity.name.property.barkml",
+              "match": "\\[[^\\]]*\\]"
+            },
+            {
+              "name": "punctuation.delimiter.barkml",
+              "match": ","
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.double.barkml",
+      "begin": "\\\"\\\"\\\"",
+      "end": "\\\"\\\"\\\"",
+      "patterns": [
+        {
+          "name": "punctuation.definition.escape.barkml",
+          "match": "\\\\[\\\"\\\\nrtbf]|\\\\u\\{[0-9a-fA-F]{1,6}\\}"
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.double.barkml",
+      "begin": "f\\\"",
+      "end": "\\\"",
+      "patterns": [
+        {
+          "name": "punctuation.definition.escape.barkml",
+          "match": "\\\\[\\\"\\\\nrtbf]|\\\\u\\{[0-9a-fA-F]{1,6}\\}"
+        },
+        {
+          "name": "string.quoted.barkml",
+          "match": "\\{\\{|\\}\\}"
+        },
+        {
+          "name": "punctuation.definition.interpolation.barkml",
+          "begin": "\\{",
+          "end": "\\}",
+          "patterns": [
+            {
+              "name": "variable.other.barkml",
+              "match": "[a-zA-Z_][a-zA-Z0-9_-]*"
+            },
+            {
+              "name": "entity.name.property.barkml",
+              "match": "\\.[a-zA-Z_][a-zA-Z0-9_-]*"
+            },
+            {
+              "name": "entity.name.property.barkml",
+              "match": "\\[[^\\]]*\\]"
+            },
+            {
+              "name": "punctuation.delimiter.barkml",
+              "match": ","
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.double.barkml",
+      "begin": "\\\"",
+      "end": "\\\"",
+      "patterns": [
+        {
+          "name": "punctuation.definition.escape.barkml",
+          "match": "\\\\[\\\"\\\\nrtbf]|\\\\u\\{[0-9a-fA-F]{1,6}\\}"
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.single.barkml",
+      "begin": "'",
+      "end": "'",
+      "patterns": [
+        {
+          "name": "punctuation.definition.escape.barkml",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.special.byte.barkml",
+      "match": "b'[-A-Za-z0-9+/]*={0,3}'"
+    },
+    {
+      "name": "string.quoted.symbol.barkml",
+      "match": ":[a-zA-Z][a-zA-Z0-9_/-]*"
+    },
+    {
+      "name": "constant.language.boolean.barkml",
+      "match": "\\b(true|false)\\b"
+    },
+    {
+      "name": "constant.language.null.barkml",
+      "match": "\\bnull\\b"
+    },
+    {
+      "name": "constant.other.barkml",
+      "match": "(=|~|\\^|<=|>=|>|<)[0-9]+(\\.[0-9]+(\\.[0-9]+(-[a-z0-9]+(\\+[a-z0-9]+)?)?)?)?"
+    },
+    {
+      "name": "constant.other.barkml",
+      "match": "[0-9]+\\.[0-9]+\\.[0-9]+([-A-Za-z0-9.+]+)?"
+    },
+    {
+      "name": "constant.numeric.barkml",
+      "match": "[+-]?[0-9][0-9_]*\\.[0-9][0-9_]*([eE][+-]?[0-9][0-9_]*)?(f64|f32)?"
+    },
+    {
+      "name": "constant.numeric.barkml",
+      "match": "[+-]?(0x[0-9a-fA-F][0-9a-fA-F_]*|0o[0-7][0-7_]*|0b[01][01_]*|[0-9][0-9_]*)(i128|i64|i32|i16|i8|u128|u64|u32|u16|u8)?"
+    },
+    {
+      "name": "support.type.primitive.barkml",
+      "match": "\\b(string|int|i128|u128|i64|u64|i32|u32|i16|u16|i8|u8|float|f32|f64|bool|bytes|version|require|label|symbol|null|array|table|uint)\\b"
+    },
+    {
+      "name": "variable.other.barkml",
+      "match": "([a-zA-Z_][a-zA-Z0-9_-]*)((?:\\.[a-zA-Z_][a-zA-Z0-9_-]*|\\[[^\\]]*\\])+)",
+      "captures": {
+        "1": {
+          "name": "variable.other.barkml"
+        },
+        "2": {
+          "name": "entity.name.property.barkml"
+        }
+      }
+    },
+    {
+      "name": "entity.name.function.barkml",
+      "match": "[a-zA-Z_][a-zA-Z0-9_-]*(?=(?:[ \\t]*(?:\\\"[^\\\"]*\\\"|'[^']*'))*[ \\t]*\\{)"
+    },
+    {
+      "name": "variable.other.barkml",
+      "match": "[a-zA-Z_][a-zA-Z0-9_-]*"
+    },
+    {
+      "match": "(!)([a-zA-Z_][a-zA-Z0-9_-]*)",
+      "captures": {
+        "1": {
+          "name": "punctuation.separator.barkml"
+        },
+        "2": {
+          "name": "entity.name.label.barkml"
+        }
+      }
+    },
+    {
+      "name": "keyword.operator.barkml",
+      "match": "=|\\."
+    },
+    {
+      "name": "punctuation.delimiter.barkml",
+      "match": ":|,"
+    },
+    {
+      "name": "punctuation.section.barkml",
+      "match": "[\\[\\]{}]"
+    },
+    {
+      "name": "punctuation.separator.barkml",
+      "match": "!"
+    }
+  ]
+}
